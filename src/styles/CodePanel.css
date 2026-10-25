@@ -51,13 +51,15 @@
   color: #4ecdc4;
 }
 
-/* 关键修复：min-height:0 让 flex 子项可收缩，overflow-x:hidden 防止整体撑破 */
+/* min-height: 0 lets the code pane shrink while retaining its own scroll area. */
 .code-content {
   flex: 1;
+  min-width: 0;
   min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
+  overflow: auto;
   padding: 12px 0;
+  scrollbar-color: #3a3a5a transparent;
+  scrollbar-width: thin;
 }
 
 /* 注：.variables-* 规则已迁移至 VariablesPanel.css，由 VariablesPanel 组件专属提供 */

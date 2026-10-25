@@ -2,6 +2,9 @@
 .code-line {
   display: flex;
   align-items: flex-start;
+  width: max-content;
+  min-width: 100%;
+  box-sizing: border-box;
   padding: 2px 12px;
   font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
   font-size: 12px;
@@ -26,14 +29,11 @@
   color: #4ecdc4;
 }
 
-/* 关键修复：pre-wrap 让长行换行，word-break 兜底防止超长 token 撑破容器 */
+/* Preserve indentation and syntax tokens; the code pane owns horizontal scrolling. */
 .code-line-content {
-  flex: 1;
-  min-width: 0;
+  flex: 0 0 auto;
   color: #e0e0e0;
-  white-space: pre-wrap;
-  word-break: break-all;
-  overflow-wrap: anywhere;
+  white-space: pre;
 }
 
 .code-line-variable {
