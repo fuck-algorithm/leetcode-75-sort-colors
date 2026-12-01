@@ -4,7 +4,7 @@
 
 - 题目：LeetCode 75. 颜色分类
 - 仓库：https://github.com/fuck-algorithm/leetcode-75-sort-colors
-- 提交：ca0effe7d97ee19a2a8e40308d5054e48d7c0cf8 (工作区待提交)
+- 提交：4c6f578ffe3051d17505094c17be404452d58337（部署 run 46622487030 成功）
 - 日期：2026-12-01
 
 ## 阶段判定（M0-M4）
@@ -23,7 +23,7 @@
 | B4 | AC-001~AC-023 全部通过 | PASS | 见 AC 逐条表；AC-006 有 3 种解法，非 N/A |
 | B5 | P0/P1 缺陷为 0 | PASS | 本轮修复的 7 项缺陷均 P2/P3 或测试脚本缺陷 |
 | B6 | Rubric 综合分 >= 80 | PASS | 综合分 92 |
-| B7 | 证据完整（命令/截图/闭环记录） | PASS | `docs/evidence/` + 验收轮次记录 |
+| B7 | 证据完整（命令/截图/闭环记录） | PASS | `docs/evidence/`（含 08-deployed-final.png）+ 验收轮次记录 |
 
 ## AC 逐条验收结果（必须逐项填写）
 
@@ -43,7 +43,7 @@
 | AC-012 | PASS | E2E-013 | |
 | AC-013 | PASS | E2E-012（natural/rendered 比例差 < 2%），二维码来自 public/assets/qrcode-community.png | |
 | AC-014 | PASS | qa:guard 通过；E2E-015 扫描样式表无 purple | |
-| AC-015 | PASS | .github/workflows/deploy.yml 含 npm ci/lint/type-check/build/configure-pages@v5/upload-pages-artifact@v3/deploy-pages@v4 | |
+| AC-015 | PASS | deploy run 46622487030 success; .github/workflows/deploy.yml 含 npm ci/lint/type-check/build/configure-pages@v5/upload-pages-artifact@v3/deploy-pages@v4 | |
 | AC-016 | PASS | 见命令结果（lint/type-check/build 全 exit 0） | |
 | AC-017 | PASS | 15 条通用 + 5 条题目专属 100% 通过 | |
 | AC-018 | PASS | README 仅含标题、一句话说明、在线链接 | |
@@ -64,6 +64,8 @@
 | 1 | E2E-008 拖拽落点 85% 到不了末尾 | P2（测试脚本） | 脚本：模板 3–5 步时 85% 恰好落末尾，真实解法 16–21 步失效 | 落点改为 98%（仍断言到达 total-1） | 20/20 | PASS |
 | 1 | Playwright 复用了别的项目 vite（169 多数元素） | P2（测试脚本） | 脚本：reuseExistingServer=true + 默认端口 4174 | 固定高位端口 41753 且 reuseExistingServer=false | 20/20 | PASS |
 | 1 | 解法锚点 checkTwo/iterate 缺失 | P3 | 实现：值为 2 时绑到 checkZero | p0/p1 补 checkTwo；p0/p2 补 iterate | 单测 | PASS |
+| 2 | deploy-pages 报 “Found 0 artifact(s)” | P2（环境） | GitHub 侧 artifact 元数据 API 瞬时异常；rerun 又导致同名 artifact 重复 | 删除重复 artifact → 全新 workflow_dispatch 重跑 | run 46622487030 success，线上未滚动 | PASS |
+| 3 | 线上可用性 | — | — | 打开 Pages 播到 Step 21 | HTTP 200、无 JS 错误、终帧 0/0/1/1/2/2 全 done | PASS |
 
 ## 质量评分（Rubric）
 
