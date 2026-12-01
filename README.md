@@ -1,11 +1,5 @@
-# 75. 颜色分类 - 算法可视化
+# LeetCode 75. 颜色分类 可视化题解
 
-LeetCode 第 75 题「颜色分类」的算法可视化演示。
+三种解法的分步动画演示（单指针两轮扫描 / 双指针 p0,p1 / 荷兰国旗 p0,p2）。
 
-## 在线演示
-
-👉 [https://fuck-algorithm.github.io/leetcode-75-sort-colors/](https://fuck-algorithm.github.io/leetcode-75-sort-colors/)
-
-## 题目链接
-
-[75. 颜色分类 - LeetCode](https://leetcode.cn/problems/sort-colors/)
+👉 [在线演示](https://fuck-algorithm.github.io/leetcode-75-sort-colors/)
